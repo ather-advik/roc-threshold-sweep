@@ -2,8 +2,6 @@
 
 Compute threshold sweep confusion counts and F1 from labeled scores.
 
-Category: AI. 
-
 ## Run
 
 `python -m unittest discover -s tests -v`
