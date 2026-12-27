@@ -1,16 +1,27 @@
 # roc-threshold-sweep
 
-Compute threshold sweep confusion counts and F1 from labeled scores.
+Count binary classification outcomes at a chosen score threshold and calculate F1.
 
-## Run
+## Python API
 
-`python -m unittest discover -s tests -v`
+```python
+from roc_threshold_sweep import solve
+metrics = solve(labels, scores, threshold)
+```
 
-From the repository root in PowerShell, run:
+`labels` are 0/1 targets, `scores` are numeric positive-class scores, and predicted positives use `score >= threshold`. The returned dictionary contains `tp`, `fp`, `fn`, and `f1`. This evaluates one threshold; it does not build a full ROC curve.
+
+```python
+from roc_threshold_sweep import solve
+print(solve([1, 0, 1, 0], [0.9, 0.8, 0.4, 0.2], 0.5))
+ # {'tp': 1, 'fp': 1, 'fn': 1, 'f1': 0.5}
+```
+
+Labels and scores must be paired and nonempty.
+
+## Tests
 
 ```powershell
 $env:PYTHONPATH = "src"
 py -m unittest discover -s tests -v
 ```
-
-Import the project-specific `solve` function from the package named in its source folder. The test file contains the verified reference input and expected result.
