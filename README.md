@@ -2,7 +2,7 @@
 
 Compute threshold sweep confusion counts and F1 from labeled scores.
 
-Category: AI. Experimental educational software; AI assistance was used.
+Category: AI. 
 
 ## Run
 
